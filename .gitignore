@@ -1,0 +1,94 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Testing
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+
+# SDAT runtime
+.sdat-cache/
+.sdat_cache/
+**/.sdat_cache/
+docs/audit/runs/
+docs/audit/diagrams/
+
+# Graphify local knowledge graph (generated, rebuildable, repo-specific)
+graphify-out/
+
+# Secrets — never commit
+.env
+.env.*
+*.env
+secrets.yaml
+secrets.yml
+
+# Internal development and planning documents (private copies archived in ../SD-tool-private-docs/)
+AI_INSTRUCTIONS.md
+AGENTS.md
+PHASES.md
+PRD.md
+TRD.md
+TODO.md
+LAUNCH.md
+SETUP.md
+docs/HACKATHON_STATUS_REPORT.md
+concepts/FOUNDATION_CONCEPT_PROMPT.md
+config/agents/**/agent.md
+.archify/
+.archifyignore
+archify.config.json
+.agents/
+.codex/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+
+# Claude Code local configuration (machine-specific overrides, not committed)
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Hookify rules (local, per-machine; see hookify writing-rules)
+.claude/hookify.*.local.md
+
+# Temp cache folder (local scratch, not part of the repo)
+D:\claude-tmp/
