@@ -82,8 +82,8 @@ This strips the `v` prefix from `github.ref_name` (e.g. `v1.2.0` → `1.2.0`) to
 
 | File | Change |
 |------|--------|
-| `.github/workflows/codex-plugin-validation.yml` | +1 line (`with:` key) |
-| `.github/workflows/codex-plugin-release.yml` | +5 lines, -1 line (version step + artifact name fix) |
+| `.github/workflows/codex-plugin-validation.yml` | +1 line (`with:` key for `fetch-depth: 0`) |
+| `.github/workflows/codex-plugin-release.yml` | +7 lines, -3 lines (tags nested under `push:`; version step + artifact name fix) |
 
 No plugin functionality changed. No release version changed. No unrelated files modified. No secrets added.
 
@@ -94,12 +94,15 @@ No plugin functionality changed. No release version changed. No unrelated files 
 | Item | Value |
 |------|-------|
 | Branch | `fix/codex-plugin-github-actions` |
-| Base | `origin/main` (`13aef03e`) |
-| Commit | `dc07612aa3d926726ecdd40722d9ec6391c3434b9454c2553cf7997b221569aa` |
-| Commit message | `fix(ci): repair GitHub Actions workflow YAML errors` |
-| Files changed | 2 (both workflow YAML files) |
-| Insertions | 6 |
-| Deletions | 1 |
+| Base | `origin/main` (`13aef03e355e2ff022776baceb11829bf7a06749105e47a4362fa8c062dff426`) |
+| Merge base | `13aef03e355e2ff022776baceb11829bf7a06749105e47a4362fa8c062dff426` |
+| HEAD commit | `3569cabff5d02c5565bc1f60d26b70b52fbca13f965b5b09f634a73223c5c059` |
+| Commit 1 | `dc07612aa3d926726ecdd40722d9ec6391c3434b9454c2553cf7997b221569aa` — `fix(ci): repair GitHub Actions workflow YAML errors` |
+| Commit 2 | `a8e6c76a03c6ef11ccddbbf3c4e1b02c4b67982999b883f856b35d28e1ee6380` — `docs(ci): add Phase 4E.6 CI repair report` |
+| Commit 3 | `3569cabff5d02c5565bc1f60d26b70b52fbca13f965b5b09f634a73223c5c059` — `fix(ci): nest tags trigger under push in release wor...` |
+| Files changed | 3 (2 workflow YAML files + 1 report) |
+| Insertions | 199 |
+| Deletions | 3 |
 
 **Branch is local only — not pushed.**
 
@@ -109,7 +112,7 @@ No plugin functionality changed. No release version changed. No unrelated files 
 
 ### 4.1 YAML Syntax Validation — PASS
 
-Both workflow files parse as valid YAML:
+Both workflow files parse as valid YAML and pass `actionlint` v1.7.12 with exit code 0:
 - `codex-plugin-release.yml`: VALID (jobs: validate, build-package, create-release)
 - `codex-plugin-validation.yml`: VALID (jobs: plugin-validation, plugin-tests, plugin-lint, sdat-regression, codex-plugin-gate)
 
@@ -144,7 +147,7 @@ ruff check mcp_server/ scripts/validate_codex_plugin.py → All checks passed!
 - Job dependencies: `validate` → `build-package` → `create-release` ✅
 - Failed validation blocks downstream steps via `needs:` ✅
 
-**Note:** `actionlint` was not available in this environment. YAML parsing was used instead, which validates syntax but not GitHub Actions-specific semantics.
+**Note:** `actionlint` v1.7.12 was installed and run against both workflow files with exit code 0 (no findings). This validates GitHub Actions-specific semantics beyond raw YAML parsing.
 
 ---
 
@@ -152,7 +155,7 @@ ruff check mcp_server/ scripts/validate_codex_plugin.py → All checks passed!
 
 1. **CI not re-run on GitHub:** The branch is local only. GitHub Actions has not been re-run to confirm the fixes resolve the failures. Push and PR creation are pending user authorization.
 
-2. **`actionlint` unavailable:** GitHub Actions-specific semantic validation could not be performed. YAML syntax validation passed, but actionlint would catch additional issues (e.g., incorrect `needs:` references, permission issues).
+2. **`actionlint` v1.7.12:** Semantic validation performed — exit code 0, no findings. Covers incorrect `needs:` references, permission issues, trigger configuration, and job dependencies.
 
 3. **Codex runtime installation not tested:** `codex plugin marketplace add` was not executed (sandbox restrictions, per Phase 4E.5/4E.6 scope).
 
@@ -162,8 +165,8 @@ ruff check mcp_server/ scripts/validate_codex_plugin.py → All checks passed!
 
 **PASS WITH CONDITIONS**
 
-The YAML syntax error that caused all four workflow runs to fail has been identified and fixed. Local validation confirms:
-- Both workflow files are valid YAML
+The YAML syntax errors that caused all four workflow runs to fail have been identified and fixed. Local validation confirms:
+- Both workflow files are valid YAML and pass `actionlint` v1.7.12 (exit code 0)
 - Manifest validation passes 11/11
 - All 57 MCP tests pass
 - Ruff lint is clean
@@ -173,7 +176,6 @@ The YAML syntax error that caused all four workflow runs to fail has been identi
 1. Push branch `fix/codex-plugin-github-actions` to `origin`
 2. Open PR #3 against `main`
 3. Confirm GitHub Actions runs pass on the PR
-4. (Optional) Run `actionlint` for GitHub Actions-specific semantic validation
 
 No tag, no GitHub Release, no PyPI publish, and no OpenAI submission was performed, per Phase 4E.6 restrictions.
 
