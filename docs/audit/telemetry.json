@@ -1,24 +1,1137 @@
 {
-  "run_id": "audit_1791022296",
-  "timestamp": "2026-10-03T10:11:36+00:00",
-  "audit_duration_ms": 588.42,
+  "run_id": "audit_1796968437",
+  "timestamp": "2026-12-11T05:53:57+00:00",
+  "audit_duration_ms": 31159.24,
   "scanner_duration_ms": {},
   "agent_duration_ms": {},
   "queue_depth": 0,
   "active_agents": [],
   "failed_agents": [],
   "retry_counts": {},
-  "cache_hits": 8,
+  "cache_hits": 132,
   "cache_misses": 0,
   "evidence_counts": {
-    "raw": 387,
-    "correlated": 387,
-    "bundles": 45
+    "raw": 12509,
+    "correlated": 12318,
+    "bundles": 92
   },
-  "aggregation_duration_ms": 376.5,
-  "memory_mb": 1.53,
+  "aggregation_duration_ms": 18182.89,
+  "memory_mb": 46.73,
   "ai_request_duration_ms": 0.0,
   "ai_failures": 0,
   "research_failures": 0,
-  "report_generation_duration_ms": 0.0
+  "report_generation_duration_ms": 0.0,
+  "agent_statuses": {
+    "total_configured": 58,
+    "executed_count": 2,
+    "unsupported_count": 13,
+    "pending_implementation_count": 43,
+    "dispatched_count": 2,
+    "failed_count": 0,
+    "executed": [
+      {
+        "agent_id": "F-01",
+        "name": "Foundation Architect",
+        "category": "foundation",
+        "tier": "foundation",
+        "status": "executed",
+        "concepts_owned": [
+          "foundation.caching",
+          "foundation.hld",
+          "foundation.lld",
+          "foundation.client-server",
+          "foundation.protocols",
+          "foundation.proxies",
+          "foundation.load-balancers",
+          "foundation.message-queues",
+          "foundation.db-scaling",
+          "foundation.connection-pooling",
+          "foundation.consistent-hashing",
+          "foundation.cap-consistency",
+          "foundation.latency-bandwidth",
+          "foundation.idempotency",
+          "foundation.fault-tolerance"
+        ],
+        "description": "Evaluates fundamental architecture patterns, design principles, and system boundaries that apply to every project regardless of technology stack.",
+        "reason": "Successfully executed in active swarm worker pool.",
+        "decisions_count": 0,
+        "has_implementation": true,
+        "is_executable": true,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "F-10",
+        "name": "General System Design Specialist",
+        "category": "core",
+        "tier": "foundation",
+        "status": "executed",
+        "concepts_owned": [
+          "core.algo-complexity",
+          "networking.load-balancing-algorithms"
+        ],
+        "description": "General System Design Specialist evaluator",
+        "reason": "Successfully executed in active swarm worker pool.",
+        "decisions_count": 0,
+        "has_implementation": true,
+        "is_executable": true,
+        "has_filesystem_definition": false,
+        "definition_source": "built_in"
+      }
+    ],
+    "unsupported": [
+      {
+        "agent_id": "D-01",
+        "name": "Backend Specialist",
+        "category": "backend",
+        "tier": "domain",
+        "status": "unsupported",
+        "concepts_owned": [
+          "backend.api-architecture",
+          "backend.request-lifecycle",
+          "backend.service-boundaries",
+          "backend.authentication",
+          "backend.authorization",
+          "backend.input-validation",
+          "backend.error-handling",
+          "backend.timeout-management",
+          "backend.retry-architecture",
+          "backend.idempotency",
+          "backend.rate-limiting",
+          "backend.caching",
+          "backend.async-processing",
+          "backend.background-jobs",
+          "backend.database-interaction",
+          "backend.connection-pooling",
+          "backend.external-service-integration",
+          "backend.transaction-boundaries",
+          "backend.concurrency",
+          "backend.resource-lifecycle",
+          "backend.observability",
+          "backend.security",
+          "backend.performance",
+          "backend.scalability",
+          "backend.resilience"
+        ],
+        "description": "Evaluates backend system design across API architecture, request lifecycle, service boundaries, auth, input validation, error handling, timeouts, retries, idempotency, rate limiting, caching, async workers, database interaction, connection pooling, transaction boundaries, concurrency, and observability.",
+        "reason": "Workload mismatch: project classification is 'cli-tool', BackendAgent requires backend/api workload.",
+        "decisions_count": 0,
+        "has_implementation": true,
+        "is_executable": true,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "D-10",
+        "name": "Data Architect",
+        "category": "data",
+        "tier": "domain",
+        "status": "unsupported",
+        "concepts_owned": [
+          "data.orm"
+        ],
+        "description": "Evaluates data modelling, ORM usage, query patterns, and schema design.",
+        "reason": "Not selected in configured domain agents (D-01, D-21, D-22, D-23).",
+        "decisions_count": 0,
+        "has_implementation": true,
+        "is_executable": true,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "D-11",
+        "name": "Migration Specialist",
+        "category": "data",
+        "tier": "domain",
+        "status": "unsupported",
+        "concepts_owned": [
+          "data.migrations"
+        ],
+        "description": "Evaluates database migration strategy, versioning, and rollback capability.",
+        "reason": "Not selected in configured domain agents (D-01, D-21, D-22, D-23).",
+        "decisions_count": 0,
+        "has_implementation": true,
+        "is_executable": true,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "D-12",
+        "name": "Query Performance Specialist",
+        "category": "data",
+        "tier": "domain",
+        "status": "unsupported",
+        "concepts_owned": [
+          "data.indexing"
+        ],
+        "description": "Evaluates query performance, index coverage, and N+1 detection.",
+        "reason": "Not selected in configured domain agents (D-01, D-21, D-22, D-23).",
+        "decisions_count": 0,
+        "has_implementation": true,
+        "is_executable": true,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "D-13",
+        "name": "Backup & Recovery Specialist",
+        "category": "data",
+        "tier": "domain",
+        "status": "unsupported",
+        "concepts_owned": [
+          "data.backup"
+        ],
+        "description": "Evaluates backup strategy, replication, and disaster recovery readiness.",
+        "reason": "Not selected in configured domain agents (D-01, D-21, D-22, D-23).",
+        "decisions_count": 0,
+        "has_implementation": true,
+        "is_executable": true,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "D-21",
+        "name": "Frontend Specialist",
+        "category": "frontend",
+        "tier": "domain",
+        "status": "unsupported",
+        "concepts_owned": [
+          "frontend.rendering",
+          "frontend.routing",
+          "frontend.loading",
+          "frontend.runtime-performance",
+          "frontend.component-architecture",
+          "frontend.responsive-design",
+          "frontend.assets",
+          "frontend.state-management",
+          "frontend.data-fetching",
+          "frontend.caching",
+          "frontend.error-handling",
+          "frontend.accessibility",
+          "frontend.security",
+          "frontend.network-api",
+          "frontend.perceived-latency",
+          "frontend.web3"
+        ],
+        "description": "Evaluates frontend system design across rendering, routing, loading strategy, DOM architecture, responsive design, assets, state, data fetching, and security.",
+        "reason": "Workload mismatch: project classification is 'cli-tool' with no frontend AST markers detected.",
+        "decisions_count": 0,
+        "has_implementation": true,
+        "is_executable": true,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "D-22",
+        "name": "Orchestration Specialist",
+        "category": "deployment",
+        "tier": "domain",
+        "status": "unsupported",
+        "concepts_owned": [
+          "deployment.orchestration"
+        ],
+        "description": "Evaluates Kubernetes deployment quality, HPA, pod disruption budgets, and resource limits.",
+        "reason": "No CI/CD, Docker, Kubernetes, or IaC configurations detected in target codebase.",
+        "decisions_count": 0,
+        "has_implementation": true,
+        "is_executable": true,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "D-23",
+        "name": "CI/CD Specialist",
+        "category": "deployment",
+        "tier": "domain",
+        "status": "unsupported",
+        "concepts_owned": [
+          "deployment.ci-cd"
+        ],
+        "description": "Evaluates CI/CD pipeline completeness, quality gates, and deployment automation.",
+        "reason": "No CI/CD, Docker, Kubernetes, or IaC configurations detected in target codebase.",
+        "decisions_count": 0,
+        "has_implementation": true,
+        "is_executable": true,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "D-24",
+        "name": "IaC Specialist",
+        "category": "deployment",
+        "tier": "domain",
+        "status": "unsupported",
+        "concepts_owned": [
+          "deployment.iaac"
+        ],
+        "description": "Evaluates IaC usage, drift detection, and infrastructure version control.",
+        "reason": "Not selected in configured domain agents (D-01, D-21, D-22, D-23).",
+        "decisions_count": 0,
+        "has_implementation": true,
+        "is_executable": true,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "D-25",
+        "name": "Health Check Specialist",
+        "category": "deployment",
+        "tier": "domain",
+        "status": "unsupported",
+        "concepts_owned": [
+          "deployment.healthchecks"
+        ],
+        "description": "Evaluates health check endpoint design and readiness/liveness probe configuration.",
+        "reason": "Not selected in configured domain agents (D-01, D-21, D-22, D-23).",
+        "decisions_count": 0,
+        "has_implementation": true,
+        "is_executable": true,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "D-41",
+        "name": "Web3 Specialist",
+        "category": "web3",
+        "tier": "domain",
+        "status": "unsupported",
+        "concepts_owned": [
+          "web3.key-management",
+          "web3.rpc-retry",
+          "web3.transaction-lifecycle"
+        ],
+        "description": "Web3 Specialist evaluator",
+        "reason": "Not selected in configured domain agents (D-01, D-21, D-22, D-23).",
+        "decisions_count": 0,
+        "has_implementation": true,
+        "is_executable": true,
+        "has_filesystem_definition": false,
+        "definition_source": "built_in"
+      },
+      {
+        "agent_id": "M-35",
+        "name": "NLP Specialist",
+        "category": "ml-ai",
+        "tier": "domain",
+        "status": "unsupported",
+        "concepts_owned": [
+          "ml.nlp",
+          "ml.transformers"
+        ],
+        "description": "Evaluates NLP/transformer model selection, tokenisation, and inference patterns.",
+        "reason": "Not selected in configured domain agents (D-01, D-21, D-22, D-23).",
+        "decisions_count": 0,
+        "has_implementation": true,
+        "is_executable": true,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "M-36",
+        "name": "MLOps Specialist",
+        "category": "ml-ai",
+        "tier": "domain",
+        "status": "unsupported",
+        "concepts_owned": [
+          "ml.mlops"
+        ],
+        "description": "Evaluates ML pipeline maturity, experiment tracking, and drift detection.",
+        "reason": "Not selected in configured domain agents (D-01, D-21, D-22, D-23).",
+        "decisions_count": 0,
+        "has_implementation": true,
+        "is_executable": true,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      }
+    ],
+    "pending_implementation": [
+      {
+        "agent_id": "C-43",
+        "name": "PII Specialist",
+        "category": "compliance",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "compliance.pii"
+        ],
+        "description": "Evaluates PII detection, data classification, and privacy controls.",
+        "reason": "Configured in agent configuration (C-43), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "C-44",
+        "name": "Audit Log Specialist",
+        "category": "compliance",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "compliance.audit-log"
+        ],
+        "description": "Evaluates audit log completeness, tamper resistance, and retention policies.",
+        "reason": "Configured in agent configuration (C-44), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "F-02",
+        "name": "Configuration Auditor",
+        "category": "foundation",
+        "tier": "foundation",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "foundation.config",
+          "foundation.hld"
+        ],
+        "description": "Audits environment configuration management, ensuring secrets and settings are externalised and never hardcoded.",
+        "reason": "Configured in agent configuration (F-02), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "F-03",
+        "name": "Logging Architect",
+        "category": "foundation",
+        "tier": "foundation",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "foundation.logging"
+        ],
+        "description": "Evaluates logging architecture, log levels, structured output, and log aggregation readiness.",
+        "reason": "Configured in agent configuration (F-03), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "F-04",
+        "name": "Error Handling Specialist",
+        "category": "foundation",
+        "tier": "foundation",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "foundation.error-handling"
+        ],
+        "description": "Evaluates error handling strategy, middleware configuration, and exception safety.",
+        "reason": "Configured in agent configuration (F-04), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "F-05",
+        "name": "Validation Specialist",
+        "category": "foundation",
+        "tier": "foundation",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "foundation.validation"
+        ],
+        "description": "Evaluates input validation, schema enforcement, and sanitization patterns.",
+        "reason": "Configured in agent configuration (F-05), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "F-06",
+        "name": "Authentication Specialist",
+        "category": "foundation",
+        "tier": "foundation",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "foundation.auth"
+        ],
+        "description": "Evaluates authentication mechanisms, session management, and credential handling.",
+        "reason": "Configured in agent configuration (F-06), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "F-07",
+        "name": "Authorization Specialist",
+        "category": "foundation",
+        "tier": "foundation",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "foundation.authorization"
+        ],
+        "description": "Evaluates authorization models, RBAC, and access control enforcement.",
+        "reason": "Configured in agent configuration (F-07), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "F-08",
+        "name": "Rate Limiting Specialist",
+        "category": "foundation",
+        "tier": "foundation",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "foundation.rate-limiting"
+        ],
+        "description": "Evaluates rate limiting, throttling, and API abuse prevention.",
+        "reason": "Configured in agent configuration (F-08), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "F-09",
+        "name": "Security Auditor",
+        "category": "security",
+        "tier": "foundation",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "security.https",
+          "security.headers",
+          "security.sanitization",
+          "security.secrets-management",
+          "security.dependency-scan",
+          "security.cors"
+        ],
+        "description": "Evaluates OWASP Top 10 coverage, TLS, security headers, and dependency vulnerability scanning.",
+        "reason": "Configured in agent configuration (F-09), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "F-11",
+        "name": "db_scaling_agent",
+        "category": "foundation",
+        "tier": "foundation",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "foundation.db-scaling"
+        ],
+        "description": "Agent F-11 declared in swarm agent map",
+        "reason": "Configured in agent configuration (F-11), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": false,
+        "definition_source": "agent_map"
+      },
+      {
+        "agent_id": "F-12",
+        "name": "consistent_hashing_agent",
+        "category": "foundation",
+        "tier": "foundation",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "foundation.consistent-hashing"
+        ],
+        "description": "Agent F-12 declared in swarm agent map",
+        "reason": "Configured in agent configuration (F-12), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": false,
+        "definition_source": "agent_map"
+      },
+      {
+        "agent_id": "F-13",
+        "name": "rate_limiting_agent",
+        "category": "foundation",
+        "tier": "foundation",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "foundation.rate-limiting"
+        ],
+        "description": "Agent F-13 declared in swarm agent map",
+        "reason": "Configured in agent configuration (F-13), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": false,
+        "definition_source": "agent_map"
+      },
+      {
+        "agent_id": "F-14",
+        "name": "load_balancers_agent",
+        "category": "foundation",
+        "tier": "foundation",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "foundation.load-balancers"
+        ],
+        "description": "Agent F-14 declared in swarm agent map",
+        "reason": "Configured in agent configuration (F-14), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": false,
+        "definition_source": "agent_map"
+      },
+      {
+        "agent_id": "F-15",
+        "name": "proxies_agent",
+        "category": "foundation",
+        "tier": "foundation",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "foundation.proxies"
+        ],
+        "description": "Agent F-15 declared in swarm agent map",
+        "reason": "Configured in agent configuration (F-15), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": false,
+        "definition_source": "agent_map"
+      },
+      {
+        "agent_id": "F-16",
+        "name": "protocols_agent",
+        "category": "foundation",
+        "tier": "foundation",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "foundation.protocols"
+        ],
+        "description": "Agent F-16 declared in swarm agent map",
+        "reason": "Configured in agent configuration (F-16), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": false,
+        "definition_source": "agent_map"
+      },
+      {
+        "agent_id": "F-17",
+        "name": "client_server_agent",
+        "category": "foundation",
+        "tier": "foundation",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "foundation.client-server"
+        ],
+        "description": "Agent F-17 declared in swarm agent map",
+        "reason": "Configured in agent configuration (F-17), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": false,
+        "definition_source": "agent_map"
+      },
+      {
+        "agent_id": "F-18",
+        "name": "latency_bandwidth_agent",
+        "category": "foundation",
+        "tier": "foundation",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "foundation.latency-bandwidth"
+        ],
+        "description": "Agent F-18 declared in swarm agent map",
+        "reason": "Configured in agent configuration (F-18), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": false,
+        "definition_source": "agent_map"
+      },
+      {
+        "agent_id": "F-19",
+        "name": "observability_agent",
+        "category": "foundation",
+        "tier": "foundation",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "foundation.observability"
+        ],
+        "description": "Agent F-19 declared in swarm agent map",
+        "reason": "Configured in agent configuration (F-19), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": false,
+        "definition_source": "agent_map"
+      },
+      {
+        "agent_id": "F-20",
+        "name": "security_fundamentals_agent",
+        "category": "foundation",
+        "tier": "foundation",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "foundation.security-fundamentals"
+        ],
+        "description": "Agent F-20 declared in swarm agent map",
+        "reason": "Configured in agent configuration (F-20), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": false,
+        "definition_source": "agent_map"
+      },
+      {
+        "agent_id": "F-99",
+        "name": "general_agent",
+        "category": "foundation",
+        "tier": "foundation",
+        "status": "pending_implementation",
+        "concepts_owned": [],
+        "description": "Agent F-99 declared in swarm agent map",
+        "reason": "Configured in agent configuration (F-99), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": false,
+        "definition_source": "agent_map"
+      },
+      {
+        "agent_id": "M-37",
+        "name": "Model Serving Specialist",
+        "category": "ml-ai",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "ml.model-serving"
+        ],
+        "description": "Evaluates model serving architecture, batching, and model versioning.",
+        "reason": "Configured in agent configuration (M-37), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "M-38",
+        "name": "Feature Store Specialist",
+        "category": "ml-ai",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "ml.feature-store"
+        ],
+        "description": "Evaluates feature store usage, feature consistency, and online/offline parity.",
+        "reason": "Configured in agent configuration (M-38), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "N-39",
+        "name": "Proxy Specialist",
+        "category": "networking",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "networking.proxy"
+        ],
+        "description": "Evaluates reverse proxy configuration, routing rules, and middleware chains.",
+        "reason": "Configured in agent configuration (N-39), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "N-40",
+        "name": "Load Balancer Specialist",
+        "category": "networking",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "networking.load-balancer"
+        ],
+        "description": "Evaluates load balancer configuration, health checks, and session affinity.",
+        "reason": "Configured in agent configuration (N-40), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "N-41",
+        "name": "Service Mesh Specialist",
+        "category": "networking",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "networking.service-mesh"
+        ],
+        "description": "Evaluates service mesh adoption, sidecar injection, and traffic management.",
+        "reason": "Configured in agent configuration (N-41), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "N-42",
+        "name": "DNS Specialist",
+        "category": "networking",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "networking.dns"
+        ],
+        "description": "Evaluates DNS configuration, service discovery, and failover policies.",
+        "reason": "Configured in agent configuration (N-42), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "O-14",
+        "name": "Metrics Specialist",
+        "category": "observability",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "observability.metrics"
+        ],
+        "description": "Evaluates metrics instrumentation, dashboards, and SLO tracking.",
+        "reason": "Configured in agent configuration (O-14), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "O-15",
+        "name": "Tracing Specialist",
+        "category": "observability",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "observability.tracing"
+        ],
+        "description": "Evaluates distributed tracing, correlation IDs, and span instrumentation.",
+        "reason": "Configured in agent configuration (O-15), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "O-16",
+        "name": "Alerting Specialist",
+        "category": "observability",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "observability.alerting"
+        ],
+        "description": "Evaluates alerting configuration, escalation policies, and on-call readiness.",
+        "reason": "Configured in agent configuration (O-16), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "P-26",
+        "name": "Connection Pool Specialist",
+        "category": "performance",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "performance.connection-pool"
+        ],
+        "description": "Evaluates connection pool sizing, configuration, and monitoring.",
+        "reason": "Configured in agent configuration (P-26), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "P-27",
+        "name": "Async Performance Specialist",
+        "category": "performance",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "performance.async"
+        ],
+        "description": "Evaluates async architecture, event loop usage, and non-blocking patterns.",
+        "reason": "Configured in agent configuration (P-27), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "P-28",
+        "name": "Pagination Specialist",
+        "category": "performance",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "performance.pagination"
+        ],
+        "description": "Evaluates pagination strategy, cursor usage, and large dataset handling.",
+        "reason": "Configured in agent configuration (P-28), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "P-29",
+        "name": "CDN & Edge Specialist",
+        "category": "performance",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "performance.cdn"
+        ],
+        "description": "Evaluates CDN configuration, cache policies, and edge optimisation.",
+        "reason": "Configured in agent configuration (P-29), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "R-17",
+        "name": "Circuit Breaker Specialist",
+        "category": "resilience",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "resilience.circuit-breaker"
+        ],
+        "description": "Evaluates circuit breaker usage, fallback paths, and failure isolation.",
+        "reason": "Configured in agent configuration (R-17), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "R-18",
+        "name": "Retry Strategy Specialist",
+        "category": "resilience",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "resilience.retries"
+        ],
+        "description": "Evaluates retry configuration, backoff strategies, and idempotency guarantees.",
+        "reason": "Configured in agent configuration (R-18), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "R-19",
+        "name": "Timeout Specialist",
+        "category": "resilience",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "resilience.timeouts"
+        ],
+        "description": "Evaluates timeout configuration, deadline enforcement, and graceful degradation.",
+        "reason": "Configured in agent configuration (R-19), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "R-20",
+        "name": "DLQ Specialist",
+        "category": "resilience",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "resilience.dead-letter"
+        ],
+        "description": "Evaluates dead letter queue configuration, replay capability, and poison message handling.",
+        "reason": "Configured in agent configuration (R-20), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "S-30",
+        "name": "Message Broker Specialist",
+        "category": "streaming",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "streaming.message-broker"
+        ],
+        "description": "Evaluates message broker selection, topic design, and consumer group configuration.",
+        "reason": "Configured in agent configuration (S-30), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "S-31",
+        "name": "WebSocket Specialist",
+        "category": "streaming",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "streaming.websockets"
+        ],
+        "description": "Evaluates WebSocket implementation, scaling, and reconnection handling.",
+        "reason": "Configured in agent configuration (S-31), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "S-32",
+        "name": "Event Streaming Specialist",
+        "category": "streaming",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "streaming.event-streaming"
+        ],
+        "description": "Evaluates event streaming architecture, partition strategy, and consumer lag.",
+        "reason": "Configured in agent configuration (S-32), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "S-33",
+        "name": "WebRTC Specialist",
+        "category": "streaming",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "streaming.webrtc"
+        ],
+        "description": "Evaluates WebRTC usage, SFU/MCU selection, and peer connection management.",
+        "reason": "Configured in agent configuration (S-33), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "S-34",
+        "name": "Live Streaming Specialist",
+        "category": "streaming",
+        "tier": "domain",
+        "status": "pending_implementation",
+        "concepts_owned": [
+          "streaming.live-streaming"
+        ],
+        "description": "Evaluates live streaming pipeline, ABR ladder, and latency optimisation.",
+        "reason": "Configured in agent configuration (S-34), but runtime evaluation engine is pending implementation; not silently skipped.",
+        "decisions_count": 0,
+        "has_implementation": false,
+        "is_executable": false,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      }
+    ],
+    "dispatched": [
+      {
+        "agent_id": "F-01",
+        "name": "Foundation Architect",
+        "category": "foundation",
+        "tier": "foundation",
+        "status": "dispatched",
+        "concepts_owned": [
+          "foundation.caching",
+          "foundation.hld",
+          "foundation.lld",
+          "foundation.client-server",
+          "foundation.protocols",
+          "foundation.proxies",
+          "foundation.load-balancers",
+          "foundation.message-queues",
+          "foundation.db-scaling",
+          "foundation.connection-pooling",
+          "foundation.consistent-hashing",
+          "foundation.cap-consistency",
+          "foundation.latency-bandwidth",
+          "foundation.idempotency",
+          "foundation.fault-tolerance"
+        ],
+        "description": "Evaluates fundamental architecture patterns, design principles, and system boundaries that apply to every project regardless of technology stack.",
+        "reason": "Dispatched into swarm worker pool.",
+        "decisions_count": 0,
+        "has_implementation": true,
+        "is_executable": true,
+        "has_filesystem_definition": true,
+        "definition_source": "agents_dir"
+      },
+      {
+        "agent_id": "F-10",
+        "name": "General System Design Specialist",
+        "category": "core",
+        "tier": "foundation",
+        "status": "dispatched",
+        "concepts_owned": [
+          "core.algo-complexity",
+          "networking.load-balancing-algorithms"
+        ],
+        "description": "General System Design Specialist evaluator",
+        "reason": "Dispatched into swarm worker pool.",
+        "decisions_count": 0,
+        "has_implementation": true,
+        "is_executable": true,
+        "has_filesystem_definition": false,
+        "definition_source": "built_in"
+      }
+    ],
+    "failed": []
+  }
 }

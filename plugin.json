@@ -1,0 +1,51 @@
+{
+  "version": "1.2.0",
+  "name": "sdat-codex-plugin",
+  "author": {
+    "name": "Subhadip Paul (shubh06)"
+  },
+  "license": "MIT",
+  "description": "SDAT (NIRĪKṢĀ) architecture auditor as an OpenAI Codex plugin — deterministic system-design auditing for ChatGPT and Codex",
+  "homepage": "https://github.com/Subhadip-Paul2006/sdat-niriksha",
+  "repository": "https://github.com/Subhadip-Paul2006/sdat-niriksha",
+  "keywords": [
+    "sdat",
+    "niriksha",
+    "architecture",
+    "audit",
+    "system-design",
+    "codex",
+    "mcp"
+  ],
+  "skills": "./skills/",
+
+  "interface": {
+    "displayName": "SDAT Architecture Auditor",
+    "shortDescription": "Deterministic system-design architecture audit for codebases.",
+    "longDescription": "SDAT (NIRĪKṢĀ) is a provider-agnostic, portable architecture auditor that extracts concrete AST evidence across multi-language codebases and audits them against canonical distributed systems rules. The deterministic core runs 100% offline with zero external network calls; AI enrichment via sdat.ai.gateway is strictly additive and fails open. Zero target code mutation: SDAT never edits, patches, refactors, or deletes code in the target repository. Security invariants enforced: read-only target, drive-root rejection (C:\\, /), secret-file exclusion (.env*, *.pem, *.key, id_rsa*, certs), AI optional, fail-open.",
+    "developerName": "Subhadip Paul (shubh06)",
+    "category": "Engineering",
+    "capabilities": [
+      "audit",
+      "scan",
+      "evidence_extraction",
+      "concept_evaluation",
+      "report_rendering",
+      "swarm_execution",
+      "project_classification",
+      "config_inspection",
+      "version_reporting"
+    ],
+    "defaultPrompt": [
+      "Use SDAT (NIRĪKṢĀ) to run a deterministic architecture audit of a codebase. Discover implemented patterns, missing resilience concepts, misconfigurations, and generate remediation guidance with concrete file + line + snippet evidence. Never modify target code; never scan drive roots; never read secret files."
+    ]
+  },
+
+  "mcpServers": {
+    "sdat-codex-mcp": {
+      "command": "sdat-codex-mcp",
+      "args": [],
+      "transport": "stdio"
+    }
+  }
+}

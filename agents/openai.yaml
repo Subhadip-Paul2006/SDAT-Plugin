@@ -1,0 +1,46 @@
+mcp_servers:
+  - name: sdat-mcp
+    transport: stdio
+    command: sdat-codex-mcp
+    args: []
+    tools:
+      - type: function
+        value: sdat_audit
+        description: "Run a deterministic SDAT architecture audit on a target codebase"
+        transport: stdio
+      - type: function
+        value: sdat_scan
+        description: "Extract AST evidence facts from a target codebase"
+        transport: stdio
+      - type: function
+        value: sdat_extract_evidence
+        description: "Extract Common Evidence Model bundles grouped by concept"
+        transport: stdio
+      - type: function
+        value: sdat_evaluate_concepts
+        description: "Evaluate system-design concepts against extracted evidence"
+        transport: stdio
+      - type: function
+        value: sdat_render_report
+        description: "Render Jinja2 audit reports (inventory, gaps, misconfigurations, remediation)"
+        transport: stdio
+      - type: function
+        value: sdat_run_swarm
+        description: "Run SDAT foundation and domain swarm agents"
+        transport: stdio
+      - type: function
+        value: sdat_ai_enrich
+        description: "Optional AI enrichment of audit findings (fail-open to deterministic)"
+        transport: stdio
+      - type: function
+        value: sdat_classify
+        description: "Classify project workload type (backend, frontend, ml, etc.)"
+        transport: stdio
+      - type: function
+        value: sdat_config_show
+        description: "Show active SDAT configuration (sanitized, no secrets)"
+        transport: stdio
+      - type: function
+        value: sdat_version
+        description: "Return SDAT package version"
+        transport: stdio
