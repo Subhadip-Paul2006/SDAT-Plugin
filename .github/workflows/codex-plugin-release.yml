@@ -1,0 +1,138 @@
+name: Codex Plugin Release
+
+on:
+  push:
+    branches: [main]
+  tags:
+    - 'v*'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Plugin version to package (e.g. 1.2.0)'
+        required: true
+        default: '1.2.0'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install ruff pytest
+      - name: Run plugin validation
+        run: python scripts/validate_codex_plugin.py
+      - name: Run plugin tests
+        run: python -m pytest mcp_server/tests/ -q
+      - name: Lint plugin code
+        run: ruff check mcp_server/ scripts/ && ruff format --check mcp_server/ scripts/
+
+      - name: Verify manifest/tag version consistency
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          MANIFEST_VERSION=$(python -c "import json; print(json.load(open('plugin.json'))['version'])")
+          if [ "$TAG_VERSION" != "$MANIFEST_VERSION" ]; then
+            echo "ERROR: Tag version $TAG_VERSION does not match plugin.json version $MANIFEST_VERSION"
+            exit 1
+          fi
+          echo "Tag $GITHUB_REF_NAME matches plugin.json version $MANIFEST_VERSION"
+
+  build-package:
+    needs: validate
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Determine version
+        id: version
+        run: |
+          if [ -n "${{ github.event.inputs.version }}" ]; then
+            echo "version=${{ github.event.inputs.version }}" >> $GITHUB_OUTPUT
+          elif [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "version=${GITHUB_REF_NAME#v}" >> $GITHUB_OUTPUT
+          else
+            echo "version=1.2.0" >> $GITHUB_OUTPUT
+          fi
+      - name: Build Codex plugin package
+        run: python scripts/build_codex_plugin.py --out ./dist/sdat-codex-plugin --version ${{ steps.version.outputs.version }} --zip
+      - name: Package integrity validation
+        run: python scripts/validate_codex_plugin.py --zip dist/sdat-codex-plugin-${{ steps.version.outputs.version }}.zip
+      - name: Generate SHA-256 checksum
+        run: |
+          cd dist/sdat-codex-plugin
+          sha256sum sdat-codex-plugin-${{ steps.version.outputs.version }}.zip > sdat-codex-plugin-${{ steps.version.outputs.version }}.zip.sha256
+          cat sdat-codex-plugin-${{ steps.version.outputs.version }}.zip.sha256
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdat-codex-plugin-${{ steps.version.outputs.version }}
+          path: |
+            dist/sdat-codex-plugin/sdat-codex-plugin-${{ steps.version.outputs.version }}.zip
+            dist/sdat-codex-plugin/sdat-codex-plugin-${{ steps.version.outputs.version }}.zip.sha256
+          retention-days: 30
+          if-no-files-found: error
+
+  create-release:
+    needs: build-package
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: sdat-codex-plugin-${{ github.ref_name }}
+          path: dist/
+      - name: Rename artifact files
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          ls -la dist/
+          # Move files from artifact subdir if nested
+          find dist -name "*.zip" -exec mv {} dist/sdat-codex-plugin-${VERSION}.zip \; 2>/dev/null || true
+          find dist -name "*.sha256" -exec mv {} dist/sdat-codex-plugin-${VERSION}.zip.sha256 \; 2>/dev/null || true
+          ls -la dist/
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: SDAT Codex Plugin ${{ github.ref_name }}
+          body: |
+            ## SDAT Codex Plugin ${{ github.ref_name }}
+
+            SDAT (NIRĪKṢĀ) architecture auditor as an OpenAI Codex plugin.
+
+            ### Installation
+
+            Download `sdat-codex-plugin-${{ github.ref_name }}.zip`, extract it, and point your Codex marketplace at the extracted directory. See [INSTALLATION_AND_UPDATES.md](https://github.com/Subhadip-Paul2006/SDAT-Plugin/blob/main/docs/codex-plugin/INSTALLATION_AND_UPDATES.md).
+
+            ### Verification
+
+            SHA-256 checksum is provided in `sdat-codex-plugin-${{ github.ref_name }}.zip.sha256`.
+
+            ### Requirements
+
+            - Python >= 3.10
+            - sdat-niriksha >= 1.2
+            - Codex CLI 0.173.0+ (recommended)
+          files: |
+            dist/sdat-codex-plugin-${{ github.ref_name }}.zip
+            dist/sdat-codex-plugin-${{ github.ref_name }}.zip.sha256
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

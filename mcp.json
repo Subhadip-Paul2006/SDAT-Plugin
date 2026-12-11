@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "sdat-codex-mcp": {
+      "command": "sdat-codex-mcp",
+      "args": [],
+      "transport": "stdio"
+    }
+  }
+}
