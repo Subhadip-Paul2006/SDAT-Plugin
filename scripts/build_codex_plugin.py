@@ -124,8 +124,14 @@ def build(out_dir: Path, version: str, make_zip: bool) -> int:
         if f.is_file():
             rel = f.relative_to(package_dir)
             inventory.append({"path": str(rel), "sha256": _sha256(f)})
-    (package_dir / ".build_manifest.json").write_text(
+    manifest_path = package_dir / ".build_manifest.json"
+    manifest_path.write_text(
         json.dumps(inventory, indent=2), encoding="utf-8"
+    )
+    # Include the manifest itself in the inventory so the distributable
+    # ZIP ships .build_manifest.json alongside the files it describes.
+    inventory.append(
+        {"path": ".build_manifest.json", "sha256": _sha256(manifest_path)}
     )
 
     print(f"Built plugin package at {package_dir} ({len(inventory)} files)")
